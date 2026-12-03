@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Salem | Digital Technology &amp; Design</title>
+<meta name="description" content="Professional portfolio of Mohammed Waleed Salem: Digital Technology and Design student at Arkansas State University, Qatar, focused on cloud computing, cybersecurity and AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8fb;--surface:#ffffff;--alt:#eef1f7;--line:#dde2ee;
+  --text:#14213d;--muted:#566079;--accent:#1d4ed8;--accent-soft:#e6edff;--gold:#9a6b12;
+  --nav:rgba(247,248,251,.88);--shadow:0 10px 30px -18px rgba(20,33,61,.35);
+}
+[data-theme="dark"]{
+  --bg:#0c1426;--surface:#121c34;--alt:#0f1830;--line:#25335a;
+  --text:#e9eefb;--muted:#9fabc9;--accent:#7ea2ff;--accent-soft:#18274d;--gold:#e0b25a;
+  --nav:rgba(12,20,38,.88);--shadow:0 10px 30px -18px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;line-height:1.2;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+section.alt{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+h2{font-size:clamp(1.7rem,3.6vw,2.3rem);margin-bottom:12px}
+.lead{color:var(--muted);max-width:620px;margin-bottom:36px}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(12px);background:var(--nav);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Source Serif 4',serif;font-weight:700;font-size:1.1rem;text-decoration:none;letter-spacing:.01em}
+.links{display:flex;gap:2px;align-items:center}
+.links a{text-decoration:none;font-size:.88rem;padding:8px 11px;border-radius:8px;color:var(--muted);transition:.2s;font-weight:500}
+.links a:hover{color:var(--text);background:var(--alt)}
+.links a.active{color:var(--accent);background:var(--accent-soft)}
+.icon-btn{background:transparent;border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:8px;cursor:pointer;font-size:.95rem}
+.icon-btn:hover{background:var(--alt)}
+.burger{display:none}
+@media(max-width:900px){
+  .burger{display:inline-block}
+  .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 24px 16px;display:none}
+  .links.open{display:flex}
+}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:60;width:0}
+
+/* hero */
+#home{padding:140px 0 90px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+.kicker{color:var(--gold);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(2.5rem,6vw,4rem);letter-spacing:-.01em;margin-bottom:12px}
+.role{font-size:1.15rem;color:var(--muted);margin-bottom:20px}
+.pitch{max-width:540px;color:var(--muted);margin-bottom:30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;border:1px solid var(--line);transition:.2s;cursor:pointer;font-size:.92rem;font-family:inherit;color:var(--text);background:var(--surface)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-theme="dark"] .btn.primary{color:#0c1426}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.photo-wrap{justify-self:center;width:min(310px,78vw);padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.photo{width:100%;aspect-ratio:1/1.15;object-fit:cover;object-position:50% 18%;border-radius:14px;display:block}
+.photo-cap{text-align:center;font-size:.8rem;color:var(--muted);padding:10px 0 4px}
+.quick{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.quick div b{display:block;font-family:'Source Serif 4',serif;font-size:1.5rem;color:var(--accent)}
+.quick span{font-size:.8rem;color:var(--muted)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.photo-wrap{order:-1}}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow)}
+.card p+p{margin-top:12px}
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:28px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.facts{list-style:none;display:grid;gap:16px}
+.facts li{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.facts li:last-child{border:none;padding:0}
+.facts small{display:block;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.skill-grid h3{font-size:1.05rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.84rem;padding:5px 12px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:500;transition:.2s}
+.chip:hover{transform:translateY(-2px)}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.bar-top{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:6px}
+.bar-top span:last-child{color:var(--muted)}
+.bar{height:6px;border-radius:6px;background:var(--alt);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+
+/* timeline */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;margin-bottom:20px}
+.job::before{content:"";position:absolute;left:-30px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:4px}
+.job h3{font-size:1.12rem}
+.date{font-size:.82rem;color:var(--gold);font-weight:600}
+.org{color:var(--accent);font-size:.92rem;font-weight:500;margin-bottom:8px}
+.job ul{margin-left:18px;color:var(--muted);font-size:.94rem}
+.job li{margin-bottom:4px}
+.tag{display:inline-block;margin-top:10px;margin-right:6px;font-size:.74rem;padding:2px 10px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.ach .card{border-top:3px solid var(--accent);transition:.25s}
+.ach .card:hover{transform:translateY(-4px)}
+.ach .yr{font-size:.76rem;color:var(--gold);font-weight:600;letter-spacing:.04em}
+.ach h3{font-size:1.05rem;margin:4px 0}
+.ach p{color:var(--muted);font-size:.9rem}
+
+/* CV */
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+@media(max-width:860px){.cv{grid-template-columns:1fr}}
+.cv-doc{background:#fff;color:#14213d;border:1px solid var(--line);border-radius:6px;padding:26px 28px;box-shadow:var(--shadow);font-size:.8rem;line-height:1.5}
+.cv-doc h4{font-family:'Source Serif 4',serif;font-size:1.2rem;text-align:center;letter-spacing:.04em}
+.cv-doc .sub{text-align:center;color:#566079;font-size:.72rem;margin-bottom:12px}
+.cv-doc h5{font-size:.7rem;letter-spacing:.1em;border-bottom:1px solid #14213d;margin:12px 0 5px;padding-bottom:2px}
+.cv-doc p{display:flex;justify-content:space-between;gap:10px}
+.cv-doc p span{color:#566079;white-space:nowrap}
+.cv-side h3{font-size:1.3rem;margin-bottom:10px}
+.cv-side p{color:var(--muted);margin-bottom:22px}
+.cv-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:.78rem;color:var(--muted)}
+.cv-meta span{border:1px solid var(--line);padding:3px 10px;border-radius:6px}
+
+/* terminal */
+.term{background:#0a1122;border:1px solid #25335a;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.term-bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#111b33;border-bottom:1px solid #25335a}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#46537a}
+.term-bar span{margin-left:10px;font-family:'JetBrains Mono';font-size:.74rem;color:#8a97b8}
+.term-body{padding:16px 18px;height:270px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#cfe0ff;line-height:1.7}
+.term-body .p{color:#7ea2ff}.term-body .o{color:#b8c6e6;white-space:pre-wrap}.term-body .h{color:#e0b25a}
+.term-in{display:flex;gap:8px;padding:0 18px 16px;font-family:'JetBrains Mono',monospace;font-size:.82rem;background:#0a1122}
+.term-in span{color:#7ea2ff}
+.term-in input{flex:1;background:transparent;border:none;outline:none;color:#fff;font:inherit;min-width:0}
+.hints{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hints button{font-family:'JetBrains Mono';font-size:.76rem;padding:6px 12px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--text);cursor:pointer}
+.hints button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.cl{list-style:none;display:grid;gap:12px;margin:16px 0 22px}
+.cl small{display:block;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+form{display:grid;gap:12px}
+label{font-size:.82rem;color:var(--muted);font-weight:500}
+input.f,textarea.f{width:100%;margin-top:5px;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:8px;font:inherit;outline:none}
+input.f:focus,textarea.f:focus{border-color:var(--accent)}
+textarea.f{min-height:120px;resize:vertical}
+.note{font-size:.85rem;color:var(--accent);min-height:1.2em}
+footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.84rem}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#home" class="logo">Mohammed Salem</a>
+    <div class="links" id="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#cv">CV</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" id="theme" aria-label="Toggle light and dark theme">◐</button>
+      <button class="icon-btn burger" id="burger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- HOME -->
+<section id="home">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Digital Technology &amp; Design</p>
+        <h1>Mohammed Waleed Salem</h1>
+        <p class="role">Cloud Computing, Cybersecurity &amp; Artificial Intelligence</p>
+        <p class="pitch">Student at Arkansas State University in Doha, Qatar, with hands-on experience in API integration at Qatar Airways, web development and event coordination. I'm seeking internship and graduate opportunities where secure, well-designed technology makes a difference.</p>
+        <div class="cta">
+          <a class="btn primary" href="#cv">View &amp; download CV</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+        <div class="quick">
+          <div><b data-count="3.95" data-dec="2">3.95</b><span>GPA</span></div>
+          <div><b>12/2026</b><span>Expected graduation</span></div>
+          <div><b data-count="4">4</b><span>Professional roles</span></div>
+          <div><b data-count="4">4</b><span>Certifications</span></div>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <img class="photo" src="photo.jpg" alt="Portrait of Mohammed Salem in a suit and tie" width="720" height="748">
+        <div class="photo-cap">Doha, Qatar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="alt">
+  <div class="wrap">
+    <p class="eyebrow rv">About</p>
+    <h2 class="rv">Technical depth, design sensibility</h2>
+    <p class="lead rv">A short introduction to my background and goals.</p>
+    <div class="about">
+      <div class="card rv">
+        <p>I'm completing a <b>Bachelor of Science in Digital Technology and Design</b> at Arkansas State University (Doha) with concentrations in <b>Cloud Computing &amp; Cybersecurity Design</b> and <b>Artificial Intelligence</b>, and I hold a GPA of 3.95.</p>
+        <p>My experience spans API management and integration at Qatar Airways, web application development with HTML, CSS, PHP and MySQL, and organizing a university hackathon. I enjoy projects where clean design, reliable systems and security come together.</p>
+        <p>I continue to build my skills through courses from Harvard (CS50x), Cisco, Simplilearn and Valley Forge Military Academy and College, and through design tools such as Figma and Adobe Creative Cloud.</p>
+      </div>
+      <div class="card rv">
+        <ul class="facts">
+          <li><small>Education</small>B.Sc. Digital Technology &amp; Design (expected 12/2026)</li>
+          <li><small>Location</small>Doha, Qatar</li>
+          <li><small>Languages</small>Arabic, English, Turkish</li>
+          <li><small>Seeking</small>Internships and graduate roles in cloud, security and AI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow rv">Skills</p>
+    <h2 class="rv">Core competencies</h2>
+    <p class="lead rv">Technical, design and professional skills.</p>
+    <div class="skill-grid">
+      <div class="card rv"><h3>Programming &amp; Databases</h3><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span><span class="chip">PHP</span><span class="chip">MySQL</span></div></div>
+      <div class="card rv"><h3>AI &amp; Cloud</h3><div class="chips"><span class="chip">Machine Learning</span><span class="chip">Google Cloud</span><span class="chip">Apigee API Management</span></div></div>
+      <div class="card rv"><h3>Design Tools</h3><div class="chips"><span class="chip">Adobe Photoshop</span><span class="chip">Illustrator</span><span class="chip">Animate</span><span class="chip">Figma</span></div></div>
+      <div class="card rv"><h3>Office Tools</h3><div class="chips"><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">PowerPoint</span><span class="chip">Access</span></div></div>
+      <div class="card rv"><h3>Professional Skills</h3><div class="chips"><span class="chip">Communication</span><span class="chip">Problem Solving</span><span class="chip">Teamwork</span><span class="chip">Time Management</span><span class="chip">Organization</span></div></div>
+    </div>
+    <div class="card rv" style="margin-top:20px">
+      <h3 style="margin-bottom:16px;font-size:1.05rem">Languages</h3>
+      <div class="langs">
+        <div><div class="bar-top"><span>Arabic</span><span>Native</span></div><div class="bar"><i data-w="100"></i></div></div>
+        <div><div class="bar-top"><span>English</span><span>Fluent</span></div><div class="bar"><i data-w="92"></i></div></div>
+        <div><div class="bar-top"><span>Turkish</span><span>Intermediate</span></div><div class="bar"><i data-w="55"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="alt">
+  <div class="wrap">
+    <p class="eyebrow rv">Experience</p>
+    <h2 class="rv">Professional experience</h2>
+    <p class="lead rv">Most recent first.</p>
+    <div class="timeline">
+      <article class="job card rv">
+        <div class="job-head"><h3>Student Ambassador</h3><span class="date">09/2025 – 11/2025</span></div>
+        <div class="org">Qatar Science &amp; Technology Park · Doha, Qatar</div>
+        <ul><li>Organized and coordinated an internal hackathon, fostering innovation and entrepreneurship among university students.</li></ul>
+        <span class="tag">Event management</span><span class="tag">Leadership</span>
+      </article>
+      <article class="job card rv">
+        <div class="job-head"><h3>IT Intern: Cargo, Airline Operations &amp; Customer Experience</h3><span class="date">03/2025 – 05/2025</span></div>
+        <div class="org">Qatar Airways · Doha, Qatar</div>
+        <ul>
+          <li>Contributed to the AMOS Project, supporting aviation maintenance and operational systems.</li>
+          <li>Used Google Cloud Apigee for API management and application integration, improving connectivity and data exchange between platforms.</li>
+        </ul>
+        <span class="tag">Google Cloud</span><span class="tag">Apigee</span><span class="tag">API integration</span>
+      </article>
+      <article class="job card rv">
+        <div class="job-head"><h3>Student Affairs Intern</h3><span class="date">09/2024 – 10/2024</span></div>
+        <div class="org">Global Studies Institute, Arkansas State University · Doha, Qatar</div>
+        <ul>
+          <li>Assisted new students with account activation and standardized exam registration (e.g., Accuplacer).</li>
+          <li>Supported campus event planning, preparation and management; handled data entry and Excel reporting.</li>
+        </ul>
+        <span class="tag">Excel</span><span class="tag">Student support</span>
+      </article>
+      <article class="job card rv">
+        <div class="job-head"><h3>IT Intern</h3><span class="date">05/2024 – 06/2024</span></div>
+        <div class="org">Global Studies Institute, Arkansas State University · Doha, Qatar</div>
+        <ul>
+          <li>Developed Student Information System pages using HTML, CSS, PHP and MySQL with a focus on mobile-friendly design.</li>
+          <li>Collaborated with the team to improve website functionality and consistent performance across devices.</li>
+        </ul>
+        <span class="tag">HTML/CSS</span><span class="tag">PHP</span><span class="tag">MySQL</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="wrap">
+    <p class="eyebrow rv">Achievements</p>
+    <h2 class="rv">Education, awards &amp; certifications</h2>
+    <p class="lead rv">Academic distinction and continuous learning.</p>
+    <div class="ach">
+      <div class="card rv"><span class="yr">10/2023 – 12/2026 (EXPECTED)</span><h3>B.Sc. Digital Technology &amp; Design</h3><p>Arkansas State University, Doha. GPA 3.95.</p></div>
+      <div class="card rv"><span class="yr">SPRING 2024 – FALL 2024</span><h3>Chancellor's List</h3><p>Arkansas State University Qatar.</p></div>
+      <div class="card rv"><span class="yr">2026</span><h3>Introduction to Modern AI</h3><p>Cisco.</p></div>
+      <div class="card rv"><span class="yr">2026</span><h3>Cybersecurity Course</h3><p>Valley Forge Military Academy and College.</p></div>
+      <div class="card rv"><span class="yr">2024</span><h3>CS50x: Introduction to Computer Science</h3><p>Harvard University.</p></div>
+      <div class="card rv"><span class="yr">2024</span><h3>Cybersecurity &amp; SQL Injection for Beginners</h3><p>Simplilearn SkillUp.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv" class="alt">
+  <div class="wrap">
+    <p class="eyebrow rv">Curriculum Vitae</p>
+    <h2 class="rv">Download my CV</h2>
+    <p class="lead rv">A one-page summary of my education, experience, skills and certifications.</p>
+    <div class="cv">
+      <div class="cv-doc rv" aria-label="CV preview">
+        <h4>MOHAMMED WALEED SALEM</h4>
+        <div class="sub">Doha, Qatar</div>
+        <h5>EDUCATION</h5>
+        <p><b>B.Sc. Digital Technology and Design</b><span>10/2023 – 12/2026</span></p>
+        <p style="color:#566079"><i>Arkansas State University, Doha · GPA 3.95</i></p>
+        <h5>WORK EXPERIENCE</h5>
+        <p><b>Student Ambassador, QSTP</b><span>09/2025 – 11/2025</span></p>
+        <p><b>IT Intern, Qatar Airways</b><span>03/2025 – 05/2025</span></p>
+        <p><b>Student Affairs Intern, GSI – ASU</b><span>09/2024 – 10/2024</span></p>
+        <p><b>IT Intern, GSI – ASU</b><span>05/2024 – 06/2024</span></p>
+        <h5>SKILLS</h5>
+        <p>Python · JavaScript · HTML/CSS · PHP · MySQL · Machine Learning · Google Cloud · Figma</p>
+        <h5>CERTIFICATIONS</h5>
+        <p>Cisco · Valley Forge · Harvard CS50x · Simplilearn</p>
+      </div>
+      <div class="cv-side rv">
+        <h3>Full CV (PDF)</h3>
+        <p>Open the complete CV to read it in your browser, then save or print it from there.</p>
+        <div class="cta">
+          <a class="btn primary" href="Mohammed_Salem_CV.pdf" target="_blank" rel="noopener">Open / download CV (PDF)</a>
+        </div>
+        <div class="cv-meta"><span>PDF</span><span>1 page</span><span>English</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINAL -->
+<section id="terminal">
+  <div class="wrap">
+    <p class="eyebrow rv">Interactive</p>
+    <h2 class="rv">Ask my terminal</h2>
+    <p class="lead rv">Type a command, or tap one below, to browse my profile the developer way.</p>
+    <div class="term rv">
+      <div class="term-bar"><i></i><i></i><i></i><span>mohammed@doha: ~</span></div>
+      <div class="term-body" id="tbody"></div>
+      <form class="term-in" id="tform" autocomplete="off"><span>$</span><input id="tin" aria-label="Terminal command" placeholder="type 'help'" autocapitalize="off" spellcheck="false"></form>
+    </div>
+    <div class="hints">
+      <button>help</button><button>whoami</button><button>skills</button><button>education</button><button>experience</button><button>contact</button><button>clear</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="alt">
+  <div class="wrap">
+    <p class="eyebrow rv">Contact</p>
+    <h2 class="rv">Get in touch</h2>
+    <p class="lead rv">Open to internships, projects and conversations about cloud, security and AI.</p>
+    <div class="contact">
+      <div class="card rv">
+        <h3 style="font-size:1.1rem">Contact details</h3>
+        <ul class="cl">
+          <li><small>Email</small>msalem0706@gmail.com</li>
+          <li><small>Location</small>Doha, Qatar</li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" href="mailto:msalem0706@gmail.com">Email me</a>
+          <button class="btn" id="copy" type="button">Copy email</button>
+        </div>
+        <p class="note" id="copyNote" role="status"></p>
+      </div>
+      <div class="card rv">
+        <h3 style="margin-bottom:12px;font-size:1.1rem">Send a message</h3>
+        <form id="cform">
+          <div><label for="nm">Your name</label><input class="f" id="nm" required></div>
+          <div><label for="ms">Message</label><textarea class="f" id="ms" required></textarea></div>
+          <button class="btn primary" type="submit">Prepare email</button>
+          <p class="note" id="fnote" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© <span id="yr">2026</span> Mohammed Waleed Salem · Doha, Qatar</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EMAIL='msalem0706@gmail.com';
+const root=document.documentElement;
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+$$('#links a').forEach(a=>a.addEventListener('click',()=>$('#links').classList.remove('open')));
+const secs=$$('main section');
+function onScroll(){
+  const h=document.documentElement,max=h.scrollHeight-innerHeight;
+  $('#progress').style.width=(max>0?scrollY/max*100:0)+'%';
+  let cur='home';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  $$('#links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');
+}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+$$('[data-count]').forEach(el=>{
+  const to=+el.dataset.count,d=+(el.dataset.dec||0),t0=performance.now();
+  (function f(t){const p=Math.min((t-t0)/1100,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(t0);
+});
+
+const tb=$('#tbody'),ti=$('#tin');
+const cmds={
+  help:'Available commands:\n  whoami      profile summary\n  skills      technical toolbox\n  education   studies & awards\n  experience  work history\n  contact     how to reach me\n  clear       clear the screen',
+  whoami:'Mohammed Waleed Salem\nDigital Technology & Design student, Doha, Qatar.\nFocus: cloud computing, cybersecurity and AI.',
+  skills:'Programming : Python, JavaScript, HTML/CSS, PHP, MySQL\nAI & Cloud  : Machine Learning, Google Cloud (Apigee)\nDesign      : Photoshop, Illustrator, Animate, Figma\nOffice      : Word, Excel, PowerPoint, Access',
+  education:'B.Sc. Digital Technology & Design, Arkansas State University (Doha)\n10/2023 - 12/2026 (expected) | GPA 3.95\nConcentrations: Cloud Computing & Cybersecurity Design; AI\nChancellor\'s List: Spring 2024 - Fall 2024',
+  experience:'09/2025  Student Ambassador, Qatar Science & Technology Park\n03/2025  IT Intern, Qatar Airways (AMOS Project, Apigee)\n09/2024  Student Affairs Intern, GSI - ASU\n05/2024  IT Intern, GSI - ASU (HTML, CSS, PHP, MySQL)',
+  contact:'Email   : '+EMAIL+'\nLocation: Doha, Qatar',
+  sudo:'Permission denied.',
+  ls:'about/  skills/  experience/  achievements/  cv/  contact/'
+};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function out(h){tb.insertAdjacentHTML('beforeend',h);tb.scrollTop=tb.scrollHeight}
+function run(c){
+  c=c.trim().toLowerCase();if(!c)return;
+  out(`<div><span class="p">$ </span>${esc(c)}</div>`);
+  if(c==='clear'){tb.innerHTML='';return}
+  out(`<div class="o">${esc(cmds[c]||cmds[c.split(' ')[0]]||"command not found: "+c+" (try 'help')")}</div>`);
+}
+out('<div class="h">Type \'help\' to see available commands.</div>');
+$('#tform').addEventListener('submit',e=>{e.preventDefault();run(ti.value);ti.value=''});
+$$('.hints button').forEach(b=>b.onclick=()=>run(b.textContent));
+
+$('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(EMAIL);$('#copyNote').textContent='Email copied to clipboard.'}
+  catch(e){$('#copyNote').textContent='Copy is blocked here. Please select the address above.'}
+};
+$('#cform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const u='mailto:'+EMAIL+'?subject='+encodeURIComponent('Message from '+$('#nm').value)+'&body='+encodeURIComponent($('#ms').value);
+  $('#fnote').innerHTML='Your email app should open. If not, <a href="'+u+'" style="text-decoration:underline">click here</a> or write to '+EMAIL+'.';
+  try{location.href=u}catch(err){}
+});
+$('#yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
